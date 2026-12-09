@@ -5,6 +5,15 @@ import { X } from "lucide-react";
 // the dialog opens once for everyone who hasn't seen the newest entry yet.
 const UPDATES = [
   {
+    date: "2026-12-09",
+    title: "Wrong questions replaced, answer keys checked",
+    items: [
+      "27 questions that showed the wrong question (mostly 2021 Autumn, Q31 to Q60) now show the right one.",
+      "Every answer key was checked against the official ITPEC answers; 5 were wrong and are fixed.",
+      "About 50 more questions fixed: missing figures added, broken or blank choices retyped.",
+    ],
+  },
+  {
     date: "2026-11-19",
     title: "Broken questions fixed, and a Report button",
     items: [

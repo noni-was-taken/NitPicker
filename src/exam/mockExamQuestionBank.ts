@@ -120,6 +120,11 @@ const stripInlineMarkdown = (text: string): string =>
     .replace(/\s+/g, " ")
     .trim();
 
+// Join two wrapped lines from the PDF text. A line ending in a hyphenated word part ("64-", "high-")
+// continues on the next line, so no space goes between them ("64-kbit", not "64- kbit").
+const joinWrapped = (left: string, right: string): string =>
+  !left ? right.trim() : /[A-Za-z0-9]-$/.test(left) && /^[a-z0-9]/.test(right.trim()) ? left + right.trim() : `${left} ${right}`.trim();
+
 const normalizeSpaces = (text: string): string => text.replace(/\s+/g, " ").trim();
 
 const isVaultCommentLine = (line: string): boolean => {
@@ -470,7 +475,7 @@ const parseMarkdownQuestion = (sourcePath: string, rawMarkdown: string): ParsedV
     }
 
     if (currentOptionIndex >= 0) {
-      optionLines[currentOptionIndex] = `${optionLines[currentOptionIndex]} ${line}`.trim();
+      optionLines[currentOptionIndex] = joinWrapped(optionLines[currentOptionIndex], line);
       return;
     }
 
@@ -480,7 +485,7 @@ const parseMarkdownQuestion = (sourcePath: string, rawMarkdown: string): ParsedV
     }
   });
 
-  const questionText = normalizeLegacySymbols(questionParts.join(" "));
+  const questionText = normalizeLegacySymbols(questionParts.reduce(joinWrapped, ""));
   if (!questionText || optionLines.length < 2) {
     return null;
   }
